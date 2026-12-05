@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA Wallpaper — ورشة PC</title>
+<meta name="description" content="SA Wallpaper: خلفيات فيديو متحركة لسطح مكتب ويندوز، مجاني بالكامل وخفيف على الجهاز.">
+<meta property="og:title" content="SA Wallpaper — خلفيات فيديو متحركة لويندوز">
+<meta property="og:description" content="مجاني بالكامل من ورشة PC. حمّله وخلّ خلفية جهازك تتحرك.">
+<meta property="og:image" content="https://warshapc.github.io/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Inter:wght@700;800&display=swap">
+<style>
+/* VOICE: friendly, quick, trustworthy — a free tool from a small Saudi workshop
+   IDEA: the page behaves like the desktop it changes: a monitor whose wallpaper is alive
+   PICTURE: a monitor showing the moving wallpaper, under the app icon and one big green button
+   COLOUR and TYPE: the app's own green (#16A34A / #046C35) on white; Readex Pro for Arabic, Inter for the name
+   LAYOUT: centred hero like the app's own download page, then steps, features, questions, footer */
+:root{--bg:#fff;--ink:#10231a;--mut:#4b5b52;--soft:#f3f7f4;--line:#e1e9e4;--hero:#eaf7ef;--g:#16a34a;--gd:#12843c;--brand:#0b3d22;--warn:#fff7e6;--warnline:#f3d9a4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1410;--ink:#e8f1ec;--mut:#a2b6ab;--soft:#12201a;--line:#1f3229;--hero:#10261a;--brand:#7ee2a5;--warn:#2a2210;--warnline:#5c4a1f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1410;--ink:#e8f1ec;--mut:#a2b6ab;--soft:#12201a;--line:#1f3229;--hero:#10261a;--brand:#7ee2a5;--warn:#2a2210;--warnline:#5c4a1f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Readex Pro","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.mob{display:none;background:var(--brand);color:#fff;padding:12px max(5vw,16px);font-size:15px}
+.mob.on{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.mob b{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
+.mob button{font:600 15px "Readex Pro",sans-serif;min-height:40px;padding:0 16px;border-radius:10px;border:0;background:#fff;color:#0b3d22;cursor:pointer}
+.mob button:focus-visible,.dl:focus-visible,summary:focus-visible,.nav a:focus-visible{outline:3px solid #22c55e;outline-offset:3px}
+header.hero{background:linear-gradient(180deg,var(--hero) 0%,var(--bg) 62%);padding-bottom:clamp(36px,6vw,72px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px;color:var(--brand);text-decoration:none}
+.logo svg{width:46px;height:46px;border-radius:12px;flex:none}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap;font-size:16px;color:var(--mut)}
+.nav nav a{text-decoration:none;padding:8px 2px}
+.nav nav a:hover{color:var(--ink)}
+.top{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(8px,2vw,24px)}
+.top img.ic{width:112px;height:112px;filter:drop-shadow(0 12px 24px rgba(4,108,53,.28))}
+h1{margin:14px 0 4px;font:800 clamp(38px,6vw,52px)/1.05 Inter,sans-serif;letter-spacing:-.5px;direction:ltr}
+.sub{margin:0;font-size:clamp(17px,2.2vw,21px);color:var(--mut);text-wrap:balance}
+.dl{margin-top:26px;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 34px;border-radius:14px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:23px;box-shadow:0 12px 26px rgba(22,163,74,.33);transition:transform .15s,background .15s}
+.dl:hover{background:var(--gd);transform:translateY(-2px)}
+.dl svg{width:28px;height:28px}
+.meta{margin-top:14px;font-size:15px;color:var(--mut)}
+.note{display:none;margin-top:12px;font-size:15px;padding:10px 16px;border-radius:10px;background:var(--warn);border:1px solid var(--warnline)}
+.note.on{display:block}
+.mon{margin-top:34px;width:min(760px,100%)}
+.scr{border:clamp(8px,1.4vw,14px) solid #1d2430;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#1d2430;box-shadow:0 26px 60px rgba(8,30,18,.28)}
+.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.neck{width:16%;height:clamp(18px,3vw,34px);margin:0 auto;background:linear-gradient(#2a3240,#1d2430)}
+.base{width:38%;height:clamp(10px,1.4vw,14px);margin:0 auto;border-radius:0 0 12px 12px;background:#1d2430}
+.cap{margin-top:12px;font-size:14px;color:var(--mut)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.band.alt{background:var(--soft)}
+h2{margin:0 0 8px;font-size:clamp(28px,3.6vw,38px);line-height:1.15;text-wrap:balance}
+.lead{margin:0 0 28px;color:var(--mut);max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.band:not(.alt) .steps li{background:var(--soft)}
+.num{width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;margin-bottom:12px}
+.steps h3,.feat h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.steps p,.feat p{margin:0;color:var(--mut);font-size:16px}
+.k{display:inline-block;padding:0 8px;border-radius:6px;background:var(--hero);color:var(--brand);font-weight:600;white-space:nowrap}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat div{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
+.feat svg{width:44px;height:44px;flex:none;padding:9px;border-radius:12px;background:var(--hero);stroke:var(--g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--mut)}
+.cta{text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:15px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--brand);font-weight:600;text-decoration:none}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:Inter,sans-serif}
+@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.nav nav{display:none}.dl{font-size:20px;padding:0 24px;min-height:58px}.top img.ic{width:92px;height:92px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dl{transition:none}}
+</style>
+</head>
+<body>
+<div class="mob" id="mob">
+  <span>أنت تتصفح من الجوال، والبرنامج يعمل على الكمبيوتر. افتح هذا الرابط من جهازك:</span>
+  <b id="mobUrl">warshapc.github.io</b>
+  <button type="button" id="copy">نسخ الرابط</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top" aria-label="ورشة PC">
+        <svg viewBox="0 0 1080 1080" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1080" y2="1080" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#046C35"/></linearGradient><mask id="lc" maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800"><rect x="-400" y="-400" width="800" height="800" fill="#fff"/><rect x="-34" y="-280" width="68" height="130" fill="#000"/><circle cx="0" cy="180" r="16" fill="#000"/></mask></defs><rect width="1080" height="1080" fill="url(#lg)"/><rect x="220" y="254" width="640" height="440" rx="64" fill="#fff"/><rect x="256" y="290" width="568" height="368" rx="30" fill="url(#lg)"/><rect x="495" y="690" width="90" height="94" fill="#fff"/><rect x="390" y="776" width="300" height="50" rx="25" fill="#fff"/><g transform="translate(525 489) rotate(45) scale(0.75)"><g mask="url(#lc)"><circle cx="0" cy="-150" r="100" fill="#fff"/><rect x="-38" y="-160" width="76" height="380" rx="38" fill="#fff"/></g></g></svg>
+        ورشة PC
+      </a>
+      <nav aria-label="أقسام الصفحة"><a href="#steps">طريقة التثبيت</a><a href="#features">المميزات</a><a href="#faq">أسئلة شائعة</a></nav>
+    </div>
+
+    <div class="top" id="top">
+      <img class="ic" src="icon.png" alt="أيقونة SA Wallpaper" width="112" height="112">
+      <h1>SA Wallpaper</h1>
+      <p class="sub">خلفيات فيديو متحركة لسطح مكتب ويندوز</p>
+      <a class="dl" id="dl" href="SA-Wallpaper-Setup.exe" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        تحميل مجاني
+      </a>
+      <div class="meta">ويندوز 10 و 11 • الإصدار 2.1 • أقل من نصف ميجابايت • مجاني بالكامل</div>
+      <div class="note" id="note" role="status"></div>
+      <div class="mon">
+        <div class="scr"><video id="vid" src="preview.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="معاينة خلفية فيديو متحركة على سطح المكتب"></video></div>
+        <div class="neck"></div><div class="base"></div>
+      </div>
+      <div class="cap">هكذا يصير سطح مكتبك: الفيديو يتحرك خلف الأيقونات</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <h2>ثلاث خطوات وتشتغل الخلفية</h2>
+    <p class="lead">التثبيت يأخذ أقل من دقيقة، وتظهر أيقونة البرنامج على سطح المكتب.</p>
+    <ol class="steps">
+      <li><div class="num">١</div><h3>حمّل البرنامج وشغّله</h3><p>اضغط <span class="k">تحميل مجاني</span> ثم افتح الملف. إذا ظهر تحذير ويندوز اضغط <span class="k">مزيد من المعلومات</span> ثم <span class="k">تشغيل على أي حال</span>.</p></li>
+      <li><div class="num">٢</div><h3>ثبّته</h3><p>اضغط <span class="k">التالي</span> ثم <span class="k">تنصيب</span>، وفي آخر صفحة اترك خيار تشغيل البرنامج مفعّلاً واضغط <span class="k">إنهاء</span>.</p></li>
+      <li><div class="num">٣</div><h3>اختر فيديو</h3><p>اضغط <span class="k">إضافة فيديو</span> واختر أي مقطع، ثم <span class="k">تعيين كخلفية</span>. وتقدر تبدّل بين الفيديوهات متى ما تبي.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="features">
+  <div class="wrap">
+    <h2>خفيف على جهازك، وكامل المميزات</h2>
+    <p class="lead">صُمّم ليشتغل طول اليوم بدون ما تحس فيه.</p>
+    <div class="feat">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 8l4 2-4 2z"/></svg><span><h3>يتوقف وقت الألعاب</h3><p>يوقف الفيديو تلقائياً عند تشغيل لعبة أو برنامج بملء الشاشة، وعند قفل الجهاز أو إطفاء الشاشة.</p></span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><h3>فيديوهات بلا حدود</h3><p>أضف ما تشاء من الفيديوهات، وسمّها، وبدّل بينها بنقرتين. يدعم MP4 وMKV وMOV وWebM وغيرها.</p></span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="9" height="7" rx="1"/><rect x="13" y="5" width="9" height="7" rx="1"/><path d="M6 16h1M17 16h1"/></svg><span><h3>كل الشاشات</h3><p>اعرض الخلفية على كل الشاشات أو على الشاشة الرئيسية فقط، والفيديو يُفك ترميزه مرة واحدة.</p></span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span><h3>وضع داكن ويشتغل مع ويندوز</h3><p>غيّر ألوان البرنامج للداكن بزر واحد، ويرجع الفيديو تلقائياً كل ما شغّلت الجهاز.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>هل البرنامج مجاني فعلاً؟</summary><p>نعم، مجاني بالكامل وبدون إعلانات.</p></details>
+    <details><summary>ليش يظهر تحذير ويندوز عند التشغيل؟</summary><p>لأن البرنامج جديد وغير موقّع رقمياً، فويندوز ما يعرفه بعد. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال». وإذا نبّهك المتصفح عند التحميل اختر «الاحتفاظ».</p></details>
+    <details><summary>الفيديو ما يشتغل، وش الحل؟</summary><p>بعض الصيغ تحتاج إضافة ترميز من متجر مايكروسوفت، والبرنامج يدلّك عليها بنفسه. أو حوّل الفيديو إلى MP4 بترميز H.264 بدقة 4K أو أقل.</p></details>
+    <details><summary>هل يثقل الجهاز؟</summary><p>يستفيد من كرت الشاشة في تشغيل الفيديو، ويتوقف تلقائياً وقت الألعاب أو عندما تغطي نافذة مكبّرة سطح المكتب، ويمكنك إيقافه مؤقتاً بزر واحد.</p></details>
+    <details><summary>كيف أحذف البرنامج؟</summary><p>من إعدادات ويندوز ← التطبيقات ← SA Wallpaper ← إلغاء التثبيت.</p></details>
+  </div>
+</section>
+
+<section class="band alt cta">
+  <div class="wrap">
+    <h2>خلّ سطح مكتبك يتحرك</h2>
+    <a class="dl" href="SA-Wallpaper-Setup.exe" download data-dl>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      تحميل مجاني
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ورشة PC — برامج مجانية وأفكار تفيد جهازك</span>
+    <span>تابعنا على تيك توك: <a href="https://www.tiktok.com/@warsha.pc" class="ltr">@warsha.pc</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820);
+  const url = location.origin.startsWith('http') && /github\.io$/.test(location.hostname) ? location.host + location.pathname.replace(/index\.html$/, '') : 'warshapc.github.io';
+  document.getElementById('mobUrl').textContent = url.replace(/\/$/, '');
+  if (mobile) document.getElementById('mob').classList.add('on');
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('https://' + url.replace(/\/$/, '')); copy.textContent = 'تم النسخ'; }
+    catch (e) { copy.textContent = 'انسخه يدوياً'; }
+  });
+
+  // The download only works where the installer sits beside this page (the real site, not a preview).
+  let hasFile = null;
+  fetch('SA-Wallpaper-Setup.exe', { method: 'HEAD' }).then(r => { hasFile = r.ok; }).catch(() => { hasFile = false; });
+  const note = document.getElementById('note');
+  document.querySelectorAll('#dl,[data-dl]').forEach(a => a.addEventListener('click', e => {
+    if (hasFile === false) {
+      e.preventDefault();
+      note.textContent = 'هذه معاينة للتصميم فقط: زر التحميل يعمل بعد رفع الموقع مع ملف التثبيت على GitHub.';
+      note.classList.add('on');
+      note.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } else if (mobile) {
+      note.textContent = 'البرنامج لويندوز: افتح هذا الموقع من الكمبيوتر ثم حمّله.';
+      note.classList.add('on');
+    }
+  }));
+
+  const v = document.getElementById('vid');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+}
+</script>
+</body>
+</html>
