@@ -47,6 +47,10 @@ h1{margin:14px 0 4px;font:800 clamp(38px,6vw,52px)/1.05 Inter,sans-serif;letter-
 .dl:hover{background:var(--gd);transform:translateY(-2px)}
 .dl svg{width:28px;height:28px}
 .meta{margin-top:14px;font-size:15px;color:var(--mut)}
+.dlcount{display:none;margin:14px auto 0;width:fit-content;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:var(--hero);border:1px solid var(--line);font-size:16px;color:var(--ink)}
+.dlcount.on{display:flex}
+.dlcount b{font-family:Inter,"Readex Pro",sans-serif;font-weight:800;font-size:19px;color:var(--g);font-variant-numeric:tabular-nums}
+.dlcount svg{width:20px;height:20px;stroke:var(--g);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .note{display:none;margin-top:12px;font-size:15px;padding:10px 16px;border-radius:10px;background:var(--warn);border:1px solid var(--warnline)}
 .note.on{display:block}
 .mon{margin-top:34px;width:min(760px,100%)}
@@ -111,6 +115,7 @@ footer a{color:var(--brand);font-weight:600;text-decoration:none}
         تحميل مجاني
       </a>
       <div class="meta">ويندوز 10 و 11 • الإصدار 2.3 • حوالي نصف ميجابايت • مجاني بالكامل</div>
+      <div class="dlcount" id="dlcount" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>عدد التحميلات: <b id="dlnum">0</b></div>
       <div class="note" id="note" role="status"></div>
       <div class="mon">
         <div class="scr"><video id="vid" src="preview.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="معاينة خلفية فيديو متحركة على سطح المكتب"></video></div>
@@ -193,6 +198,17 @@ footer a{color:var(--brand);font-weight:600;text-decoration:none}
   // The download only works where the installer sits beside this page (the real site, not a preview).
   let hasFile = null;
   fetch('SA-Wallpaper-Setup.exe', { method: 'HEAD' }).then(r => { hasFile = r.ok; }).catch(() => { hasFile = false; });
+
+  // Download counter: every download click on the real site adds one; everyone sees the total.
+  const CNT = 'https://abacus.jasoncameron.dev', KEY = 'warshapc/sa-wallpaper-downloads';
+  const live = location.hostname === 'warshapc.github.io';
+  const box = document.getElementById('dlcount'), numEl = document.getElementById('dlnum');
+  const showCount = n => {
+    if (typeof n !== 'number' || n < 0) return;
+    numEl.textContent = n.toLocaleString('en-US');
+    box.classList.add('on');
+  };
+  fetch(`${CNT}/get/${KEY}`).then(r => r.status === 404 ? { value: 0 } : r.json()).then(d => showCount(d.value)).catch(() => {});
   const note = document.getElementById('note');
   document.querySelectorAll('#dl,[data-dl]').forEach(a => a.addEventListener('click', e => {
     if (hasFile === false) {
@@ -200,7 +216,9 @@ footer a{color:var(--brand);font-weight:600;text-decoration:none}
       note.textContent = 'هذه معاينة للتصميم فقط: زر التحميل يعمل بعد رفع الموقع مع ملف التثبيت على GitHub.';
       note.classList.add('on');
       note.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    } else if (mobile) {
+    } else {
+      if (live) fetch(`${CNT}/hit/${KEY}`, { keepalive: true }).then(r => r.json()).then(d => showCount(d.value)).catch(() => {});
+      if (!mobile) return;
       note.textContent = 'البرنامج لويندوز: افتح هذا الموقع من الكمبيوتر ثم حمّله.';
       note.classList.add('on');
     }
